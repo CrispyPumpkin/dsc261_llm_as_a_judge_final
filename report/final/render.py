@@ -13,7 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from paper_figures import D, CW, workload_plot, cost_plot
 from workflow import workflow
 
-REPO = "https://github.com/CrispyPumpkin/dsc261-judge-confidence"
+REPO = "https://github.com/CrispyPumpkin/dsc261_llm_as_a_judge_final"
 
 
 def tex(text):

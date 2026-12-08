@@ -6,7 +6,7 @@ Haoxiang Qiu, Yuguo Du, Edith Gu, Lucia Si, Wenkai Kang
 ## Abstract
 Can a grader identify its own mistakes well enough to choose which answers deserve a second look? We tested one locally hosted model (qwen3.8-27b) on 400 math and medical exam questions. When given the option to abstain, it graded all 280 test cases and made 63 errors. Its confidence scores were more informative on the medical questions. At a 75% retention target, 54 medical cases went to review. They included 13 of 21 errors, compared with 8.1 expected under random selection. Substituting a saved thinking-enabled verdict on each of those cases raised the number correct from 119 to 129. Random selection averaged 125.2, with a central 95% range of 121–129, and the confidence policy used 37% more output tokens. On math, most of the apparent gain disappeared once we accounted for ties in confidence. The medical scores helped concentrate errors, although the improvement in final grades was within the range observed under random assignment.
 
-Project repository: https://github.com/CrispyPumpkin/dsc261-judge-confidence
+Project repository: https://github.com/CrispyPumpkin/dsc261_llm_as_a_judge_final
 
 ## 1 Introduction
 A model can give the right answer to a problem and still grade someone else’s answer incorrectly. Suppose we can afford to revisit only some of its grades. Does its own confidence tell us which ones to check? We compare the errors found by selecting the least confident grades with the errors we would find by choosing the same number at random.
