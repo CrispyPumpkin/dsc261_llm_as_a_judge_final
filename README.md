@@ -1,6 +1,6 @@
 # Can a language-model judge identify its own grading errors?
 
-**[Final report](report/final/final-report.pdf)** · [Midterm report](report/midpoint-update.pdf)
+**[Final report](report/final/final-report.pdf)** · [Midterm report](report/midpoint-update.pdf) · [Presentation slides](presentation/DSC261_Final_Presentation.pdf)
 
 We asked a local language model to grade a candidate answer and say how sure it was of its verdict. If a grader assigns high confidence to a wrong grade, a review policy based on that score may let the error pass.
 
@@ -24,5 +24,5 @@ The final report follows those same cases through a second pass. For the 54 medi
 
 From the repository root, run `python replay.py` with Python 3.12. It rebuilds the numerical tables from the saved observations using the standard library. No model connection is needed. To recreate the PDFs, install the packages in [requirements-report.txt](report/requirements-report.txt) and a TeX distribution with `pdflatex`, the ACM fonts and their dependencies, then run `python replay.py --pdf`.
 
-The instructor ZIP contains the same project files and a supplement with the original data and outputs. Open `supplement/judgments.csv` to read the question, candidate and model response together. From the extracted ZIP root, run `python verify_supplement.py` to check the cohort and calls and `python export_judgments.py` to regenerate that spreadsheet. New inference would require access to the locally served model.
+The instructor ZIP contains the reports, analysis files and a supplement with the original data and outputs. Open `supplement/judgments.csv` to read the question, candidate and model response together. From the extracted ZIP root, run `python verify_supplement.py` to check the cohort and calls and `python export_judgments.py` to regenerate that spreadsheet. New inference would require access to the locally served model.
 
