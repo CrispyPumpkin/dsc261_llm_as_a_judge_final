@@ -9,9 +9,9 @@ Can a grader identify its own mistakes well enough to choose which answers deser
 Project repository: https://github.com/CrispyPumpkin/dsc261_llm_as_a_judge_final
 
 ## 1 Introduction
-A model can give the right answer to a problem and still grade someone else’s answer incorrectly. Suppose we can afford to revisit only some of its grades. Does its own confidence tell us which ones to check? We compare the errors found by selecting the least confident grades with the errors we would find by choosing the same number at random.
+When only some grades can be checked, a confident mistake is easy to overlook. Can a language model tell us which of its own grades deserve a second look? We chose two tasks with different demands. On GSM8K the judge checks a numerical answer to a math word problem. On US MedQA it decides whether the proposed option is correct among five medical exam choices. Both datasets have official answer keys, so we can identify a grading error in either setting even when the judge reports high confidence.
 
-We first let the grader decide for itself when to abstain. We then tested whether its confidence could identify errors, whether a second judgment improved the selected grades, and how many output tokens the two passes used. We varied the grading instructions and the thinking setting because either can improve accuracy without making confidence a better guide to mistakes.
+We gave the judge the option to abstain, then tested whether its lowest-confidence grades contained more errors than an equally large random sample. We varied the rubric and the thinking setting to see whether more accurate grades also came with more informative confidence scores. Finally, we counted how many grades a second pass corrected, how many new errors it introduced, and how many output tokens it used.
 
 ![Study workflow from candidate construction to replay](../workflow-review.png)
 Figure 1. The four-stage study. The final stage reuses independent saved judgments; no model receives its earlier verdict or the official key.
@@ -166,7 +166,9 @@ All 54 medical referrals had confidence 0.95: 13 were errors and 41 were sound j
 
 ## 9 Findings, limits and reproducibility
 
-**Findings.** Medical confidence concentrated some grading errors into a fixed-size queue. Thinking substantially improved judgments. Selective medical replay exceeded the random mean in all six comparisons, but remained inside the central random ranges and used 32-56% more output tokens. Math confidence had little ordering resolution; fixed tie choices accounted for much of its apparent benefit. Better grading and better error prioritization are distinct achievements.
+**Findings.** When the judge could abstain, it graded all 280 test cases and made 63 mistakes. Under the plain math prompt, 136 of 140 grades shared the highest confidence score, leaving little basis for choosing which to review. On medical questions, confidence helped us decide where to look. At the 75% retention target, the 54 grades flagged by the plain prompt contained 13 of the 21 errors, compared with 8.1 expected at random. Yet all 54 had the same confidence score, and eight errors lay outside that group.
+
+Enabling thinking improved grading accuracy in both domains. Choosing which grades to revisit was harder. Across all six medical comparisons, reviewing the lowest-confidence grades yielded more correct verdicts than random review on average. All six totals fell within the central 95% ranges for random selection. Reviewing by confidence used 32–56% more output tokens for the same number of cases. In the 54-case example, selective review produced 129 correct grades using 95,815 output tokens. Enabling thinking on every case produced 133 using 175,719 tokens. A reviewer could use those scores to flag a group of medical cases, but would still have to check each grade to learn which ones were wrong.
 
 **Limits.** Evidence covers one served model, balanced constructed candidates and official answer keys. The domains differ in format and error construction, so their contrast is not a pure domain effect. Training exposure is unknown. Zero voluntary abstentions apply to one prompt and sample. The bootstrap intervals hold the calibration rule fixed; random ranges describe assignments of these existing cases, not new cohorts or repeated model runs. We measured neither human corrections nor clinical outcomes. Replication on fresh cases and another verified model, with policies fixed beforehand, would test generality.
 
